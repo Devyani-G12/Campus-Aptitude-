@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard</title>
+    <style>
+
+
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #6e45e2, #88d3ce);
+            overflow: hidden;
+            padding-left: 20%;
+            padding-right: 20%;
+        }
+        
+        
+        /* FOR SIDEBAR */
+        .menu-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 24px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: white;
+        }
+        
+        /* FOR SIDEBAR */
+        .back-btn {
+            background: transparent;
+            position: absolute;
+            top: 0px;
+            left: 100px;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+        }
+        .back-btn:hover {
+            background: transparent;
+        }
+        /* FOR OPENING OF PROFILE SIDEBAR */
+        .profile-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+        .profile-btn img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+        }
+        .profile-sidebar {
+            position: fixed;
+            top: 0;
+            right: -250px;
+            width: 250px;
+            height: 100%;
+            background: #122c45;
+            color: white;
+            padding-top: 20px;
+            transition: 0.3s;
+            text-align: center;
+        }
+        .profile-sidebar.active {
+            right: 0;
+        }
+        .profile-sidebar h3 {
+            display: block;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            text-decoration: none;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+
+
+         /* LEFT SIDEBAR */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: -250px;
+            width: 250px;
+            height: 100%;
+            background: #122c45;
+            color: white;
+            padding-top: 20px;
+            transition: 0.3s;
+            text-align: center;
+        }
+        .sidebar.active {
+            left: 0;
+        }
+        .sidebar img {
+            display: block;
+            margin: 10px auto 20px;
+            width: 100px;
+            border-radius: 50%;
+        }
+        .sidebar a {
+            display: block;
+            color: white;
+            padding: 15px;
+            text-decoration: none;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+        
+        
+        
+        .sidebar a:hover,.dropdown-btn:hover {
+            background: #575757;
+        }
+
+        /* FOR QUESTION BUTTON */
+        .dropdown-btn {
+            display: block;
+            color: white;
+            width: 250px;
+            padding: 15px;
+            text-decoration: none;
+            transition: 0.2s;
+            cursor: pointer;
+            font-size: large;
+            background: none;
+            border: none;
+            width: 100%;
+            text-align: center;
+        }
+        .dropdown-container {
+            display: none;
+            background: #122c45;
+            padding-left: 20px;
+            /* animation: fadeIn 0.3s ease-in-out; */
+        }
+                               
+            
+        /* DUE TO WHICH WE ARE DIRECTED TO LOGIN PAGE */
+          .logout-btn {
+            margin-top: 20px;
+            padding: 10px;
+            width: 80%;
+            background: red;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        .logout-btn:hover {
+            background: darkred;
+        }
+        
+        
+        /* FOR PROFILE SIDEBAR */
+        .bac-btn {
+            background: transparent;
+            position: absolute;
+            top: 0px;
+            right: 100px;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+        }
+        
+        
+         /* QUESTIONS */
+        .question-container {
+            display: none;
+            width: 80%;
+            margin: 50px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        /* TO ULPOAD QUESTIONS */
+        .upload-container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.2);
+            width: 350px;
+            text-align: center;
+        }
+        h2 {
+            margin-bottom: 15px;
+        }
+        .input-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+        label {
+            font-weight: bold;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .mcq-options {
+            display: none;
+        }
+        .text-answer {
+            display: none;
+        }
+        .upload-btn {
+            background: #007BFF;
+            color: white;
+            padding: 10px;
+            width: 100%;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .upload-btn:hover {
+            background: #0056b3;
+        }
+
+
+        /* Leaderboard Section */
+        .leaderboard-container {
+            display: none;
+            width: 80%;
+            margin: 50px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #007BFF;
+            color: white;
+            font-size: 18px;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        tr:hover {
+            background-color: #f1f1f1;
+            transition: 0.3s;
+        }
+        
+        
+        /* FEEDBACK */
+        .feedback-container {
+            display: none;
+            width: 80%;
+            margin: 50px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        .feedback-container input, .feedback-container textarea {
+            width: 90%;
+            margin: 10px 0;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .feedback-container button {
+            background: #007BFF;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+        }
+        .feedback-container button:hover {
+            background: #0056b3;
+        }
+        
+        
+        
+        /* Animation */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .leaderboard-container {
+                width: 100%;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h1 style="color: white;">Welcome to Campus Aptitude</h1>
+    <button class="menu-btn" onclick="toggleMenu()">&#x2630;</button>
+    <button class="profile-btn" onclick="toggleProfile()">
+        <img src="https://cdn-icons-png.flaticon.com/128/149/149071.png" alt="Profile">
+    </button>
+    
+    
+    <!-- SIDEBAR -->
+    <div class="sidebar" id="sidebar">
+        <button class="back-btn" onclick="toggleMenu()">&larr;</button>
+        <a href="#" onclick="location.reload()">Home</a>
+        <button class="dropdown-btn" onclick="toggleDropdown()">Upload questions</button>
+        <div class="dropdown-container" id="dropdownSubjects">
+            <a href="#" onclick="Question('C++')">C++</a>
+            <a href="#" onclick="Question('C')">C</a>
+            <a href="#" onclick="Question('Python')">Python</a>
+
+        </div>
+        <a href="#" onclick="showLeaderboard()">Leaderboard</a>
+        <a href="#" onclick="showFeedback()">Feedback</a>
+    </div>
+    <!-- --------------------------------------- -->
+    
+    <!-- PROFILE -->
+    <div class="profile-sidebar" id="profileSidebar">
+        <button class="bac-btn" onclick="toggleProfile()" >&rarr;</button>
+        <img src="https://cdn-icons-png.flaticon.com/128/149/149071.png" alt="Profile" width="70px" height="70px">
+        <h3>Name: Devyani Goraksha</h3>
+        <h3>Department: Computer Science</h3>
+        <h3>Subject: Object Oriented Programming</h3>
+        <button class="logout-btn" onclick="log()">Logout</button>
+    </div>
+    <!-- ------------------------------------------ -->
+    
+    <!-- QUESTIONS -->
+    <div class="question-container" id="question">
+        <h2>Upload Question</h2>
+        <input type="radio" placeholder="Mcq" required>
+        <input type="radio" placeholder="Mcq" required>
+        <input type="text" placeholder="Enter Question" required>
+
+    </div>
+     <!----------------------------------------------->
+    
+    
+    <!-- Leaderboard Section -->
+    <div class="leaderboard-container" id="leaderboard">
+        <h2>🏆 Leaderboard 🏆</h2>
+        <table>
+            <tr>
+                <th>Rank</th>
+                <th>Name</th>
+                <th>Score</th>
+            </tr>
+            <tr>
+                <td>1</td>
+                <td>Shraddha Gangurde</td>
+                <td>980</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>Devyani Goraksha</td>
+                <td>940</td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td>Ragini Gholap</td>
+                <td>900</td>
+            </tr>
+            <tr>
+                <td>4</td>
+                <td>Harshal Gadge</td>
+                <td>870</td>
+            </tr>
+            <tr>
+                <td>5</td>
+                <td>Sahil Gadekar</td>
+                <td>850</td>
+            </tr>
+        </table>
+    </div>
+    <!-- ---------------------------- -->
+    
+    <!-- FEEDBACK -->
+    <div class="feedback-container" id="feedbackForm">
+        <h2>Feedback</h2>
+        <input type="text" id="name" placeholder="Your Name">
+        <input type="email" id="email" placeholder="Your Email">
+        <textarea id="message" placeholder="Your Feedback"></textarea>
+        <button onclick="submitFeedback()">Submit</button>
+    </div>
+
+
+    <div class="upload-container" id="upload-container" style="display: none;">
+        <h2>Upload Question - <span id="subject-name"></span></h2>
+    
+    
+        <div class="input-group">
+            <label>Question Type:</label><br>
+            <input type="radio" name="questionType" value="mcq" id="mcq" onclick="toggleQuestionType()"> MCQ
+            <input type="radio" name="questionType" value="text" id="text" onclick="toggleQuestionType()"> Text
+        </div>
+    
+        <!-- Question Input -->
+        <div class="input-group">
+            <label for="question">Question:</label>
+            <input type="text" id="question" placeholder="Enter your question">
+        </div>
+    
+        <!-- MCQ Options -->
+        <div id="mcq-options" class="mcq-options">
+            <div class="input-group">
+                <label>Option 1:</label>
+                <input type="text" id="option1" placeholder="Enter option 1">
+            </div>
+            <div class="input-group">
+                <label>Option 2:</label>
+                <input type="text" id="option2" placeholder="Enter option 2">
+            </div>
+            <div class="input-group">
+                <label>Option 3:</label>
+                <input type="text" id="option3" placeholder="Enter option 3">
+            </div>
+            <div class="input-group">
+                <label>Option 4:</label>
+                <input type="text" id="option4" placeholder="Enter option 4">
+            </div>
+        </div>
+    
+        <!-- Text Answer -->
+        <div id="text-answer" class="text-answer">
+            <div class="input-group">
+                <label>Answer:</label>
+                <input type="text" id="answer" placeholder="Enter the answer">
+            </div>
+        </div>
+    
+        <!-- Upload Button -->
+        <button class="upload-btn" onclick="uploadQuestion()">Upload</button>
+    </div>
+
+    
+    
+    <script>
+
+
+        // FOR BACK BTN OF SIDEBAR
+        function toggleMenu() {
+            document.getElementById("sidebar").classList.toggle("active");
+        }
+        
+        // PROFILE
+        function Menu() {
+            document.getElementById("profile-sidebar").classList.toggle("active");
+        }
+
+
+        // LEADERBOARD
+        function showLeaderboard() {
+            document.getElementById("leaderboard").style.display = "block";
+            document.getElementById("feedbackForm").style.display = "none"; // Hide questions
+            document.getElementById("upload-container").style.display = "none"; // Hide questions
+            toggleMenu();
+        }
+        
+        // PROFILE
+        function toggleProfile() {
+            document.getElementById("profileSidebar").classList.toggle("active");
+        }
+        
+         // FOR LOGOUT BTN
+        function log() {
+            
+            window.open("login5.html", "_self"); 
+        }
+        
+        // FEEDBACK
+        function showFeedback() {
+            document.getElementById("feedbackForm").style.display = "block";
+            
+            document.getElementById("leaderboard").style.display = "none"; // Hide questions
+            document.getElementById("upload-container").style.display = "none"; // Hide questions
+            toggleMenu();
+        }
+        
+        // TO SHOW C++, C, PYTHON OPTIONS
+        function toggleDropdown() {
+            let dropdown = document.getElementById("dropdownSubjects");
+            dropdown.style.display = dropdown.style.display === "block" ? "none" : "block";
+        }
+        
+        
+        function Question(subject) {
+    document.getElementById("upload-container").style.display = "block";
+    document.getElementById("leaderboard").style.display = "none"; 
+    document.getElementById("feedbackForm").style.display = "none";
+
+    // Set the subject name dynamically
+    document.getElementById("subject-name").innerText = subject;
+
+    toggleMenu();
+}
+
+        function submitFeedback() {
+            let name = document.getElementById("name").value;
+            let email = document.getElementById("email").value;
+            let message = document.getElementById("message").value;
+            
+            if (name && email && message) {
+                alert("Thank you for your feedback, " + name + "!");
+                document.getElementById("feedbackForm").style.display = "none";
+            } else {
+                alert("Please fill out all fields.");
+            }
+        }
+
+
+        function toggleQuestionType() {
+        let mcqSelected = document.getElementById("mcq").checked;
+        document.getElementById("mcq-options").style.display = mcqSelected ? "block" : "none";
+        document.getElementById("text-answer").style.display = mcqSelected ? "none" : "block";
+    }
+
+    function uploadQuestion() {
+        let questionType = document.querySelector('input[name="questionType"]:checked');
+        if (!questionType) {
+            alert("Please select a question type!");
+            return;
+        }
+
+        let question = document.getElementById("question").value.trim();
+        if (!question) {
+            alert("Please enter a question!");
+            return;
+        }
+
+        if (questionType.value === "mcq") {
+            let options = [
+                document.getElementById("option1").value.trim(),
+                document.getElementById("option2").value.trim(),
+                document.getElementById("option3").value.trim(),
+                document.getElementById("option4").value.trim()
+            ];
+
+            if (options.some(option => option === "")) {
+                alert("Please fill in all options for the MCQ.");
+                return;
+            }
+
+            alert(`MCQ Uploaded: \nQuestion: ${question}\nOptions: ${options.join(", ")}`);
+        } else {
+            let answer = document.getElementById("answer").value.trim();
+            if (!answer) {
+                alert("Please enter an answer for the text question.");
+                return;
+            }
+            alert(`Text Question Uploaded: \nQuestion: ${question}\nAnswer: ${answer}`);
+        }
+    }
+
+
+    </script>
+
+</body>
+</html>
+
+
